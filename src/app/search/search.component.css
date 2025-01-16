@@ -1,0 +1,45 @@
+/**
+ * Search CSS component.
+ * This component is designed to resolve hostnames
+ */
+
+/* Import font */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Lexend:wght@100..900&display=swap');
+
+
+/* Container */
+.search-container {
+    max-width: 500px;
+    margin: auto;
+}
+
+
+/* Input container */
+.input-container {
+    font-family: "Lexend", serif;
+    box-sizing: border-box;
+    padding: 20px 10px;
+    position: relative;
+}
+
+
+input {
+    --input-font-size: 20px;
+    --input-padding: 7px;
+
+    font-family: "DM Mono", serif;
+    width: calc(100% - 2 * var(--input-padding));
+    box-sizing: content-box;
+    outline: none;
+    border-width: 0 0 1px 0;
+    border-color: grey;
+    font-size: var(--input-font-size);
+    height: calc(var(--input-font-size) + 2* var(--input-padding));
+    padding: var(--input-padding);
+}
+
+
+input:focus {
+    border-width: 0 0 3px 0;
+    border-color: black;
+}

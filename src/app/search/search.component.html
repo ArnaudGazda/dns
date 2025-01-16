@@ -1,0 +1,9 @@
+<div class="search-container">
+    <div class="input-container">
+        <h1>Nom de domaine ou URL</h1>
+        <p>Ce service utilise le DNS cloudflare <i>1.1.1.2</i> / <i>1.0.0.2</i> pour v&eacute;rifier si un site est malveillant</p>
+        <input type="search" (keyup.enter)="search($event)"/>
+    </div>
+
+    <app-answer-item *ngFor="let item of answer_list" [item]="item"></app-answer-item>
+</div>
