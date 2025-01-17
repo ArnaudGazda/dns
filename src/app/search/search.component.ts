@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router, ActivatedRoute } from '@angular/router';
 
 import { DnsService } from '../requests/dns.service';
 import { DnsResponse, AnswerItem } from '../datamodels';
@@ -33,13 +34,22 @@ function get_hostname_from_url(url_string: string): string {
   templateUrl: './search.component.html',
   styleUrl: './search.component.css'
 })
-export class SearchComponent {
+export class SearchComponent implements OnInit {
   // Class attributes
   answer_list: AnswerItem[] = [];
 
   // Constructor
-  constructor(private resolver: DnsService) {
+  constructor(private resolver: DnsService, private path: ActivatedRoute, private router: Router) {
     // Nothing to do
+  }
+
+  // On initialization
+  ngOnInit() {
+    let hostname = this.path.snapshot.queryParamMap.get("hostname");
+
+    if (hostname !== null) {
+      this.resolve(hostname);
+    }
   }
 
   // Search for hostname
@@ -50,11 +60,18 @@ export class SearchComponent {
     // Get hostname or URL
     const input_value: string = (event.target as HTMLInputElement).value.toLowerCase();
 
-    // Get hostname
+    // Get hostname and save iy
     const hostname: string = (input_value.indexOf("/") == -1) ?
       input_value : get_hostname_from_url(input_value);
 
+    this.router.navigate([], { relativeTo: this.path, queryParams: { hostname: hostname }});
+
     // Resolve
+    this.resolve(hostname);
+  }
+
+  // Resolve hostname
+  resolve(hostname: string): void {
     this.resolver.resolve(hostname, "IPv4").subscribe((response: DnsResponse) => {
       this.answer_list = response.Answer;
     });
