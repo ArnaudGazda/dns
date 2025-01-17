@@ -45,7 +45,7 @@ export class SearchComponent implements OnInit {
 
   // On initialization
   ngOnInit() {
-    let hostname = this.path.snapshot.queryParamMap.get("hostname");
+    const hostname = this.path.snapshot.queryParamMap.get("hostname");
 
     if (hostname !== null) {
       this.resolve(hostname);

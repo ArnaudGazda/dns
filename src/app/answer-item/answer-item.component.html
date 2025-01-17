@@ -1,5 +1,5 @@
 <div [ngStyle]="style()">
-    <img [src]="icon()"/>
+    <img [src]="icon()" [alt]="image_alt()"/>
 
     <h2 [ngStyle]="font_color()">{{ hostname }}</h2>
     <p>{{ ip_address }}</p>

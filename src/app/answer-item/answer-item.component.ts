@@ -60,4 +60,14 @@ export class AnswerItemComponent {
 
     return "/images/found.svg";
   }
+
+  // Image "alt"
+  image_alt(): string {
+    // Danger alt
+    if (this.danger()) {
+      return "Danger icon";
+    }
+
+    return "Info icon";
+  }
 }
