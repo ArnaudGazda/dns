@@ -60,7 +60,7 @@ export class SearchComponent implements OnInit {
     // Get hostname or URL
     const input_value: string = (event.target as HTMLInputElement).value.toLowerCase();
 
-    // Get hostname and save iy
+    // Get hostname and save it
     const hostname: string = (input_value.indexOf("/") == -1) ?
       input_value : get_hostname_from_url(input_value);
 
