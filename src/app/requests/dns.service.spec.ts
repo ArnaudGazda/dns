@@ -23,7 +23,7 @@ describe('DnsService', () => {
   });
 
   it('should resolve hostnames (IPv4)', (done: DoneFn) => {
-    let http_client = TestBed.inject(HttpTestingController);
+    const http_client = TestBed.inject(HttpTestingController);
 
     service.resolve("www.google.com", "IPv4").subscribe((response: DnsResponse) => {
       const answers = response.Answer;
@@ -68,7 +68,7 @@ describe('DnsService', () => {
   });
 
   it('should resolve hostnames (IPv6)', (done: DoneFn) => {
-    let http_client = TestBed.inject(HttpTestingController);
+    const http_client = TestBed.inject(HttpTestingController);
 
     service.resolve("www.google.com", "IPv6").subscribe((response: DnsResponse) => {
       const answers = response.Answer;
