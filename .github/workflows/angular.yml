@@ -22,7 +22,7 @@ jobs:
 
             - name: Install angular
               run: |
-                sudo npm install -g @angular/cli
+                sudo npm install -g @angular/cli @angular-eslint/builder:lint
 
             - name: Run linting
               run: ng lint
