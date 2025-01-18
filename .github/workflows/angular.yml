@@ -48,4 +48,4 @@ jobs:
                 npm install
 
             - name: Run tests
-              run: ng test --watch=false --code-coverage --browsers=false
+              run: ng test --watch=false --code-coverage --browsers=ChromeHeadless
