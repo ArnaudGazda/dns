@@ -52,5 +52,5 @@ jobs:
 
             - name: Covarage report
               run: |
-                ls -l dist/coverage
-                cat dist/coverage/app-coverage
+                ls -l coverage
+                cat coverage/app-coverage
