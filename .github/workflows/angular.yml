@@ -60,34 +60,34 @@ jobs:
                 overwrite: true
 
 
-        # Deploy
-        deploy:
-            name: Deploy angular application
-            runs-on: ubuntu-latest
-            needs: [lint, tests]
+    # Deploy
+    deploy:
+        name: Deploy angular application
+        runs-on: ubuntu-latest
+        needs: [lint, tests]
 
-            steps:
-                - name: Checkout module
-                  uses: actions/checkout@v2
+        steps:
+            - name: Checkout module
+              uses: actions/checkout@v2
 
-                - name: Set up NPM
-                  uses: actions/setup-node@v2
-                  with:
-                    node-version: '22'
+            - name: Set up NPM
+              uses: actions/setup-node@v2
+              with:
+                node-version: '22'
 
-                - name: Install angular
-                  run: |
-                    sudo npm install -g @angular/cli
-                    npm install
+            - name: Install angular
+              run: |
+                sudo npm install -g @angular/cli
+                npm install
 
-                - name: Compile
-                  run: ng build --configuration production
+            - name: Compile
+              run: ng build --configuration production
 
-                - name: Angular application
-                  uses: actions/upload-artifact@v4
-                  with:
-                    name: angular-app
-                    path: dist/nslookup/browser
-                    if-no-files-found: error
-                    retention-days: 30
-                    overwrite: true
+            - name: Angular application
+              uses: actions/upload-artifact@v4
+              with:
+                name: angular-app
+                path: dist/nslookup/browser
+                if-no-files-found: error
+                retention-days: 30
+                overwrite: true
