@@ -53,4 +53,4 @@ jobs:
             - name: Covarage report
               run: |
                 ls -l coverage
-                cat coverage/app-coverage
+                ls -l coverage/nslookup
