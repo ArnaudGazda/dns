@@ -1,6 +1,9 @@
 # GitHub action checking the code quality
 name: Angular application
 
+# Run this workflow on every commit
+on: [push]
+
 # Execute this worflow on every commit
 jobs:
     # Clone application
