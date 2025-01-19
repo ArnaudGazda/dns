@@ -77,3 +77,13 @@ export class SearchComponent implements OnInit {
     });
   }
 }
+
+
+/**
+ * Export object for testing only.
+ * A function is defined in this file - this function should be tested but is
+ * not designed to be used outside this module
+ * Using startegy proposed by: https://stackoverflow.com/questions/54116070/how-can-i-unit-test-non-exported-functions
+ */
+
+export const testing_export = { get_hostname_from_url };
