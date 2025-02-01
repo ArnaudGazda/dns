@@ -28,6 +28,7 @@ function get_hostname_from_url(url_string: string): string {
 }
 
 
+// Main component
 @Component({
   selector: 'app-search',
   imports: [CommonModule, AnswerItemComponent],
@@ -38,6 +39,10 @@ export class SearchComponent implements OnInit {
   // Class attributes
   answer_list: AnswerItem[] = [];
 
+  // Information
+  hostname = "";
+  ip_type: "IPv4" | "IPv6" = "IPv4";
+
   // Constructor
   constructor(private resolver: DnsService, private path: ActivatedRoute, private router: Router) {
     // Nothing to do
@@ -46,9 +51,18 @@ export class SearchComponent implements OnInit {
   // On initialization
   ngOnInit() {
     const hostname = this.path.snapshot.queryParamMap.get("hostname");
+    const type = this.path.snapshot.queryParamMap.get("type");
 
+    // Update IP type
+    if (type !== null && ["IPv4", "IPv6"].indexOf(type) !== -1) {
+      this.ip_type = type as "IPv4" | "IPv6";
+    }
+
+
+    // Update hostname
     if (hostname !== null) {
-      this.resolve(hostname);
+      this.hostname = hostname;
+      this.resolve();
     }
   }
 
@@ -61,20 +75,41 @@ export class SearchComponent implements OnInit {
     const input_value: string = (event.target as HTMLInputElement).value.toLowerCase();
 
     // Get hostname and save it
-    const hostname: string = (input_value.indexOf("/") == -1) ?
+    this.hostname = (input_value.indexOf("/") == -1) ?
       input_value : get_hostname_from_url(input_value);
 
-    this.router.navigate([], { relativeTo: this.path, queryParams: { hostname: hostname }});
+    this.add_queries({ hostname: this.hostname });
 
     // Resolve
-    this.resolve(hostname);
+    this.resolve();
+  }
+
+  // Toggle IP type
+  toggle_type(): void {
+    // Toggle IP address type
+    if (this.ip_type === "IPv4") {
+      this.ip_type = "IPv6";
+    }
+
+    else {
+      this.ip_type = "IPv4";
+    }
+
+    // Add query & resolve
+    this.add_queries({ type: this.ip_type });
+    this.resolve();
   }
 
   // Resolve hostname
-  resolve(hostname: string): void {
-    this.resolver.resolve(hostname, "IPv4").subscribe((response: DnsResponse) => {
+  resolve(): void {
+    this.resolver.resolve(this.hostname, this.ip_type).subscribe((response: DnsResponse) => {
       this.answer_list = response.Answer;
     });
+  }
+
+  // Add queries to URL
+  add_queries(queries: Record<string, string>): void {
+    this.router.navigate([], { relativeTo: this.path, queryParams: queries, queryParamsHandling: 'merge'});
   }
 }
 

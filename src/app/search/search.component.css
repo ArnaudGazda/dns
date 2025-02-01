@@ -15,7 +15,7 @@
 
 
 /* Input container */
-.input-container {
+.search-header {
     font-family: "Lexend", serif;
     box-sizing: border-box;
     padding: 20px 10px;
@@ -23,23 +23,54 @@
 }
 
 
-input {
+.input-container {
     --input-font-size: 20px;
     --input-padding: 7px;
+    --input-ip-width: 70px;
 
     font-family: "DM Mono", serif;
-    width: calc(100% - 2 * var(--input-padding));
+    font-size: var(--input-font-size);
+
+    width: 100%;
+    height: fit-content;
     box-sizing: content-box;
+
     outline: none;
     border-width: 0 0 1px 0;
     border-color: grey;
-    font-size: var(--input-font-size);
+    border-style: solid;
+
+    background-color: red;
+    padding: 0;
+}
+
+
+.input-container:focus-within {
+    border-width: 0 0 3px 0;
+    border-color: black;
+}
+
+
+input {
     height: calc(var(--input-font-size) + 2* var(--input-padding));
+
+    font-family: "DM Mono", serif;
+    font-size: var(--input-font-size);
+
+    box-sizing: content-box;
+    outline: none;
+    border: none;
     padding: var(--input-padding);
 }
 
 
-input:focus {
-    border-width: 0 0 3px 0;
-    border-color: black;
+input[type=search] {
+    width: calc(100% - 2 * var(--input-padding) - var(--input-ip-width));
+    background-color: #FFFFFF;
+}
+
+
+input[type=button] {
+    width: calc(var(--input-ip-width) - 2 * var(--input-padding));
+    background-color: #F0F0F0;
 }
