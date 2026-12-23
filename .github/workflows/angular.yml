@@ -51,7 +51,7 @@ jobs:
               run: ng test --watch=false --code-coverage --browsers=ChromeHeadless
 
             - name: Covarage report
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                 name: coverage-report
                 path: coverage/nslookup
@@ -84,7 +84,7 @@ jobs:
               run: ng build --configuration production
 
             - name: Angular application
-              uses: actions/upload-pages-artifact@v3
+              uses: actions/upload-pages-artifact@v4
               with:
                 name: angular-app
                 path: dist/nslookup/browser
@@ -106,7 +106,7 @@ jobs:
 
         steps:
             - name: Deploy site
-              uses: actions/deploy-pages@v4
+              uses: actions/deploy-pages@v5
               id: deployment
               with:
                 artifact_name: angular-app
