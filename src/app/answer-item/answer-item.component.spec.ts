@@ -17,12 +17,12 @@ describe('AnswerItemComponent', () => {
   // Style
   const danger_background = 'mistyrose';
   const danger_text_color = 'chocolate';
-  const danger_icon = '/images/danger.svg';
+  const danger_icon = './images/danger.svg';
   const danger_icon_alt = 'Danger icon';
 
   const safe_background = 'mintcream';
   const safe_text_color = 'darkslategrey';
-  const safe_icon = '/images/found.svg';
+  const safe_icon = './images/found.svg';
   const safe_icon_alt = 'Info icon';
 
   beforeEach(async () => {

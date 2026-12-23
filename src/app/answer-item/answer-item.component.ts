@@ -55,10 +55,10 @@ export class AnswerItemComponent {
   icon(): string {
     // Danger icon
     if (this.danger()) {
-      return "/images/danger.svg";
+      return "./images/danger.svg";
     }
 
-    return "/images/found.svg";
+    return "./images/found.svg";
   }
 
   // Image "alt"
