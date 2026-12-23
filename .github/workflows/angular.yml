@@ -13,12 +13,12 @@ jobs:
 
         steps:
             - name: Checkout module
-              uses: actions/checkout@v2
+              uses: actions/checkout@v7
 
             - name: Set up NPM
               uses: actions/setup-node@v2
               with:
-                node-version: '22'
+                node-version: '26'
 
             - name: Install angular
               run: |
@@ -35,12 +35,12 @@ jobs:
 
         steps:
             - name: Checkout module
-              uses: actions/checkout@v2
+              uses: actions/checkout@v7
 
             - name: Set up NPM
               uses: actions/setup-node@v2
               with:
-                node-version: '22'
+                node-version: '26'
 
             - name: Install angular
               run: |
@@ -68,12 +68,12 @@ jobs:
 
         steps:
             - name: Checkout module
-              uses: actions/checkout@v2
+              uses: actions/checkout@v7
 
             - name: Set up NPM
               uses: actions/setup-node@v2
               with:
-                node-version: '22'
+                node-version: '26'
 
             - name: Install angular
               run: |
