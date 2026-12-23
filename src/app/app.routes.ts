@@ -3,6 +3,6 @@ import { SearchComponent }  from './search/search.component';
 
 
 export const routes: Routes = [
-  { path: "search", component: SearchComponent },
-  { path: "", redirectTo: "/search", pathMatch: "full" }
+  { path: "", component: SearchComponent },
+  // { path: "", redirectTo: "/search", pathMatch: "full" }
 ];
